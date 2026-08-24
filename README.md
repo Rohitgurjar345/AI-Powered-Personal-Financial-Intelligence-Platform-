@@ -10,7 +10,7 @@ Detects format (CSV/XLSX/PDF) and bank (HDFC/ICICI/SBI/generic fallback),
 parses into a canonical `Transaction` schema, cleans narration text, dedupes.
 
 ```
-python3 -m ingestion.pipeline data/raw/bank.xlsx
+python -m ingestion.pipeline data/raw/bank.xlsx
 ```
 
 - Confirmed working against real data: `bank.xlsx` (99,629 txns, auto-detected as HDFC).
@@ -29,7 +29,7 @@ flagged `low_confidence` for user review instead of guessing silently.
 
 Train (already run once, model saved to `data/models/`):
 ```
-python3 -m categorization.train
+python -m categorization.train
 ```
 
 Use:
@@ -53,7 +53,7 @@ SBERT later is a new class, not a rewrite.
 
 ## Tests
 ```
-python3 -m pytest test_pipeline.py -v
+python -m pytest test_pipeline.py -v
 ```
 10/10 passing — bank detection (all 3 banks + fallback), real-file parsing,
 sign-convention correctness, dedup, rule + ML categorization.
